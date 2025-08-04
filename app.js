@@ -1,9 +1,30 @@
+// Objective
+// As a user, I want to be able to select numbers so that I can perform operations with them.
+// As a user, I want to be able to add two numbers together.
+// As a user, I want to be able to subtract one number from another.
+// As a user, I want to be able to multiply two numbers together.
+// As a user, I want to be able to divide one number by another.
+// As a user, I want to be able to see the output of the mathematical operation.
+// As a user, I want to be able to clear all operations and start from 0.
+
 /*-------------------------------- Constants --------------------------------*/
 
-/*-------------------------------- Variables --------------------------------*/
+  const display = document.querySelector('.display');
+  const buttons = document.querySelectorAll('.button');
 
-/*------------------------ Cached Element References ------------------------*/
+  buttons.forEach(button => {
+    button.addEventListener('click', () => {
+      const value = button.textContent;
 
-/*----------------------------- Event Listeners -----------------------------*/
+      if (value === 'C') {
+        display.textContent = '0';
+      } else if (value === '=') {
+        // eval function performs math operation on the text content
+        display.textContent = eval(display.textContent);
+      } else {
+        // adds the value to the display
+        display.textContent += value;
+      }
+    });
+  });
 
-/*-------------------------------- Functions --------------------------------*/
